@@ -1,0 +1,258 @@
+<div class="tracking-page">
+
+  <header class="page-header">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <h2>SAATHI</h2>
+        <p>Serving Those Who Serve Us</p>
+      </div>
+    </div>
+
+    <button class="back-btn" type="button" (click)="goToDashboard()">
+      {{ authService.isLoggedIn() ? '← Back to Dashboard' : '← Back to Home' }}
+    </button>
+  </header>
+
+  <main class="tracking-content">
+
+    <section class="tracking-hero">
+      <span class="eyebrow">FAMILY SUPPORT CENTRE</span>
+      <h1>Your Concerns Matter. We're Here to Help.</h1>
+      <p>
+        Submit a support request and keep track of live updates
+        from your SAATHI welfare officer.
+      </p>
+
+      <div class="tracking-highlights">
+        <div>
+          <span>📝</span>
+          <strong>Easy Submission</strong>
+        </div>
+        <div>
+          <span>📊</span>
+          <strong>Live Status Tracking</strong>
+        </div>
+        <div>
+          <span>🤝</span>
+          <strong>Officer Notes</strong>
+        </div>
+      </div>
+    </section>
+
+    @if (!authService.isLoggedIn()) {
+      <section class="login-prompt-card">
+        <h2>Sign In to Submit & Track Your Requests</h2>
+        <p>
+          Please sign in with your SAATHI account (or use the Demo Account)
+          to view your personal support requests and submit new ones.
+        </p>
+        <a routerLink="/login" [queryParams]="{ returnUrl: '/request-tracking' }" class="submit-btn">
+          Go to Sign In →
+        </a>
+      </section>
+    } @else {
+      <section class="request-form-section">
+
+        <div class="section-heading">
+          <span class="eyebrow">NEED ASSISTANCE?</span>
+          <h2>Submit a Support Request</h2>
+          <p>Tell us what kind of assistance your family needs.</p>
+        </div>
+
+        @if (successMessage()) {
+          <div class="success-message" role="status" aria-live="polite">
+            <span aria-hidden="true">✓</span>
+            {{ successMessage() }}
+          </div>
+        }
+
+        @if (errorMessage()) {
+          <div class="error-message" role="alert">
+            <span aria-hidden="true">!</span>
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <form class="request-form" (ngSubmit)="submitRequest()">
+
+          <div class="form-group">
+            <label for="requestTitle">Request Title</label>
+            <input
+              id="requestTitle"
+              type="text"
+              name="requestTitle"
+              [(ngModel)]="requestTitle"
+              placeholder="Enter a short title for your request"
+              maxlength="100"
+              required>
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="requestCategory">Request Category</label>
+              <select
+                id="requestCategory"
+                name="requestCategory"
+                [(ngModel)]="requestCategory">
+                @for (category of categories; track category) {
+                  <option [value]="category">{{ category }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="priority">Priority</label>
+              <select
+                id="priority"
+                name="priority"
+                [(ngModel)]="priority">
+                @for (item of priorities; track item) {
+                  <option [value]="item">{{ item }}</option>
+                }
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-group">
+            <label for="description">Describe Your Concern</label>
+            <textarea
+              id="description"
+              name="description"
+              [(ngModel)]="description"
+              placeholder="Explain your issue and the support you need..."
+              rows="5"
+              maxlength="2000"
+              required>
+            </textarea>
+          </div>
+
+          <button
+            class="submit-btn"
+            type="submit"
+            [disabled]="submitting()">
+            {{ submitting() ? 'Submitting Request...' : 'Submit Support Request →' }}
+          </button>
+
+        </form>
+      </section>
+
+      <section class="requests-section">
+
+        <div class="section-heading">
+          <span class="eyebrow">YOUR SUPPORT HISTORY</span>
+          <h2>My Support Requests</h2>
+          <p>View the latest status and welfare officer notes for your requests.</p>
+        </div>
+
+        @if (loading()) {
+          <div class="state-message" role="status" aria-live="polite">
+            Loading your requests...
+          </div>
+        }
+
+        @if (!loading() && errorMessage() && requests().length === 0) {
+          <div class="state-message">
+            Unable to display requests right now.
+            <button type="button" (click)="loadRequests()">Refresh</button>
+          </div>
+        }
+
+        @if (!loading() && requests().length === 0 && !errorMessage()) {
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>No Support Requests Yet</h3>
+            <p>Your submitted support requests will appear here.</p>
+          </div>
+        }
+
+        @if (!loading() && requests().length > 0) {
+          <div class="requests-list">
+
+            @for (request of requests(); track request.id || $index) {
+              <article class="request-card">
+
+                <div class="request-card-top">
+                  <div>
+                    <span class="request-id">
+                      REQUEST #SA360-{{ request.id }}
+                    </span>
+                    <h3>{{ request.requestTitle }}</h3>
+                  </div>
+
+                  <span
+                    class="status-badge"
+                    [ngClass]="getStatusClass(request.status)">
+                    {{ request.status || 'Pending' }}
+                  </span>
+                </div>
+
+                <p class="request-description">
+                  {{ request.description }}
+                </p>
+
+                @if (request.adminNotes) {
+                  <div class="officer-note">
+                    <strong>Welfare Officer Update:</strong>
+                    <span>{{ request.adminNotes }}</span>
+                  </div>
+                }
+
+                <div class="request-meta">
+                  <span>
+                    <strong>Category:</strong>
+                    {{ request.requestCategory }}
+                  </span>
+
+                  <span>
+                    <strong>Priority:</strong>
+                    {{ request.priority }}
+                  </span>
+
+                  <span>
+                    <strong>Submitted:</strong>
+                    {{ request.createdAt | date:'mediumDate' }}
+                  </span>
+
+                  @if (request.status === 'Pending' && request.id) {
+                    <button
+                      type="button"
+                      class="cancel-req-btn"
+                      (click)="cancelRequest(request.id)">
+                      Cancel Request
+                    </button>
+                  }
+                </div>
+
+              </article>
+            }
+
+          </div>
+        }
+
+      </section>
+    }
+
+    <section class="tracking-note">
+      <span aria-hidden="true">ℹ️</span>
+      <div>
+        <strong>Need immediate emergency assistance?</strong>
+        <p>
+          Do not wait for a support request response.
+          Contact the appropriate emergency service directly.
+          In India, call 112 for immediate emergency assistance.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="tracking-footer">
+    <h3>SAATHI</h3>
+    <p>Supporting those who stand for our nation.</p>
+    <span>© 2026 SAATHI | Serving Those Who Serve Us</span>
+  </footer>
+
+</div>

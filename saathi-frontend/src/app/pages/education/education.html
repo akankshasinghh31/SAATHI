@@ -1,0 +1,148 @@
+<div class="education-page">
+
+  <header class="page-header">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <h2>SAATHI</h2>
+        <p>Serving Those Who Serve Us</p>
+      </div>
+    </div>
+
+    <button class="back-btn" type="button" (click)="goToDashboard()">
+      {{ authService.isLoggedIn() ? '← Back to Dashboard' : '← Back to Home' }}
+    </button>
+  </header>
+
+  <main class="education-content">
+
+    <section class="education-hero">
+      <span class="eyebrow">EDUCATION HELP</span>
+      <h1>Easy Guide for School &amp; College Help</h1>
+      <p>
+        See simple details about scholarships, fee help, and official websites
+        for your children's studies.
+      </p>
+
+      <div class="hero-highlight">
+        <span class="highlight-icon" aria-hidden="true">🎓</span>
+        <div>
+          <strong>Simple &amp; Clear Info</strong>
+          <p>Check who can apply, keep your papers ready, and open the official website.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <span class="eyebrow">STUDY HELP</span>
+        <h2>Scholarships You Can Check</h2>
+        <p>Read the simple points below and click the link to apply.</p>
+      </div>
+    </section>
+
+    <section class="scholarship-grid">
+
+      @for (item of scholarships; track item.title) {
+        <article class="scholarship-card">
+
+          <div class="scholarship-top">
+            <div class="scholarship-icon" aria-hidden="true">{{ item.icon }}</div>
+            <span class="category-label">{{ item.category }}</span>
+          </div>
+
+          <h3>{{ item.title }}</h3>
+
+          <p class="scholarship-description">
+            {{ item.description }}
+          </p>
+
+          <div class="eligibility-box">
+            <strong>Who Can Apply?</strong>
+            <p>{{ item.eligibility }}</p>
+          </div>
+
+          <a
+            class="official-link"
+            [href]="item.website"
+            target="_blank"
+            rel="noopener noreferrer">
+            Open Website <span>↗</span>
+          </a>
+
+        </article>
+      }
+
+    </section>
+
+    <section class="documents-section">
+      <div class="documents-icon" aria-hidden="true">📁</div>
+      <div>
+        <span class="eyebrow">PAPERS CHECKLIST</span>
+        <h2>Keep These Papers Ready</h2>
+        <p>
+          Most study forms ask for these basic papers:
+        </p>
+
+        <div class="document-list">
+          <span>✓ Aadhaar or ID card</span>
+          <span>✓ Last class marksheet</span>
+          <span>✓ School or college fee slip</span>
+          <span>✓ Bank passbook copy</span>
+          <span>✓ Army ID or discharge book</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="resources-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">OFFICIAL WEBSITES</span>
+          <h2>Websites to Apply</h2>
+          <p>Click any link below to check last dates and fill your form.</p>
+        </div>
+      </div>
+
+      <div class="resources-grid">
+
+        @for (link of usefulLinks; track link.title) {
+          <a
+            class="resource-card"
+            [href]="link.url"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <div class="resource-icon" aria-hidden="true">🌐</div>
+
+            <div class="resource-info">
+              <h3>{{ link.title }}</h3>
+              <p>{{ link.description }}</p>
+              <span>Open Website ↗</span>
+            </div>
+
+          </a>
+        }
+
+      </div>
+    </section>
+
+    <section class="education-note">
+      <div class="note-icon" aria-hidden="true">ℹ️</div>
+      <div>
+        <h3>Please Note</h3>
+        <p>
+          SAATHI only shares simple info and official website links. Always check
+          the latest rules and last dates on the official website before applying.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="education-footer">
+    <h3>SAATHI</h3>
+    <p>Supporting those who stand for our nation.</p>
+    <span>© 2026 SAATHI | Serving Those Who Serve Us</span>
+  </footer>
+
+</div>

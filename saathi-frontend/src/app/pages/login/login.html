@@ -1,0 +1,225 @@
+<div class="login-page">
+
+  <div class="login-brand">
+    <a routerLink="/" class="brand-home-link" aria-label="Back to SAATHI Home">
+      <div class="brand-logo">S</div>
+      <h2>SAATHI</h2>
+      <p>Serving Those Who Serve Us</p>
+    </a>
+  </div>
+
+  <div class="login-card">
+
+    <div class="auth-tabs" role="tablist" aria-label="Sign in or create account">
+      <button
+        type="button"
+        role="tab"
+        class="auth-tab"
+        [class.active]="!isRegisterMode()"
+        [attr.aria-selected]="!isRegisterMode()"
+        (click)="setMode(false)">
+        Sign In
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="auth-tab"
+        [class.active]="isRegisterMode()"
+        [attr.aria-selected]="isRegisterMode()"
+        (click)="setMode(true)">
+        Create Account
+      </button>
+    </div>
+
+    <div class="welcome-icon" aria-hidden="true">🛡️</div>
+
+    @if (!isRegisterMode()) {
+      <h1>Welcome Back!</h1>
+      <p class="subtitle">
+        Sign in with your SAATHI account to continue.
+      </p>
+    } @else {
+      <h1>Create Account</h1>
+      <p class="subtitle">
+        Sign up with your Gmail or email address to get started.
+      </p>
+    }
+
+    <form (ngSubmit)="isRegisterMode() ? register() : login()" novalidate>
+
+      @if (isRegisterMode()) {
+        <div class="form-group">
+          <label for="accountRole">Account Type</label>
+          <select id="accountRole" name="selectedRole" [(ngModel)]="selectedRole">
+            <option value="Family">User / Soldier Family</option>
+            <option value="Admin">Welfare Officer (Requires Code)</option>
+          </select>
+        </div>
+
+        @if (selectedRole === 'Admin') {
+          <div class="form-group">
+            <label for="officerCode">Officer Verification Code</label>
+            <input
+              type="password"
+              id="officerCode"
+              name="officerCode"
+              [(ngModel)]="officerCode"
+              placeholder="Enter official officer verification code"
+              required
+            >
+          </div>
+        }
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            [(ngModel)]="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number (Optional)</label>
+          <input
+            type="tel"
+            id="phoneNumber"
+            name="phoneNumber"
+            [(ngModel)]="phoneNumber"
+            placeholder="10-digit mobile number"
+            autocomplete="tel"
+          >
+        </div>
+      }
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your Gmail or email address"
+          autocomplete="username"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <div class="password-wrapper">
+          <input
+            [type]="showPassword() ? 'text' : 'password'"
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter password (min 8 characters)"
+            [autocomplete]="isRegisterMode() ? 'new-password' : 'current-password'"
+            required
+          >
+
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="showPassword.set(!showPassword())">
+            {{ showPassword() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </div>
+
+      @if (isRegisterMode()) {
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+
+          <div class="password-wrapper">
+            <input
+              [type]="showConfirmPassword() ? 'text' : 'password'"
+              id="confirmPassword"
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="showConfirmPassword.set(!showConfirmPassword())">
+              {{ showConfirmPassword() ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="login-error" role="alert" aria-live="polite">
+          <div>{{ errorMessage() }}</div>
+          @if (suggestCreateAccount()) {
+            <button
+              type="button"
+              class="quick-register-btn"
+              (click)="switchToRegisterWithEmail()">
+              Create Account with {{ email }} →
+            </button>
+          }
+        </div>
+      }
+
+      @if (successMessage()) {
+        <div class="login-success" role="status" aria-live="polite">
+          {{ successMessage() }}
+        </div>
+      }
+
+      <button type="submit" class="login-button" [disabled]="submitting()">
+        @if (submitting()) {
+          Please wait...
+        } @else if (isRegisterMode()) {
+          Create Account →
+        } @else {
+          Sign In →
+        }
+      </button>
+
+    </form>
+
+    <div class="divider">
+      <span>OR</span>
+    </div>
+
+    @if (!isRegisterMode()) {
+      <p class="register-text">
+        New here with a Gmail account?
+        <a href="#" (click)="$event.preventDefault(); switchMode()">
+          Create Account
+        </a>
+      </p>
+    } @else {
+      <p class="register-text">
+        Already have an account?
+        <a href="#" (click)="$event.preventDefault(); switchMode()">
+          Sign In
+        </a>
+      </p>
+    }
+
+    <div class="security-note">
+      🔒 Protected with encrypted password hashing &amp; JWT session security.
+    </div>
+
+  </div>
+
+  <p class="bottom-text">
+    Standing with our soldiers. Supporting their families.
+  </p>
+
+</div>

@@ -1,0 +1,262 @@
+<div class="emergency-page">
+
+  <header class="page-header">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <h2>SAATHI</h2>
+        <p>Serving Those Who Serve Us</p>
+      </div>
+    </div>
+
+    <button class="back-btn" type="button" (click)="goToDashboard()">
+      {{ authService.isLoggedIn() ? '← Back to Dashboard' : '← Back to Home' }}
+    </button>
+  </header>
+
+  <main class="emergency-content">
+
+    <section class="emergency-hero">
+      <span class="eyebrow">24/7 EMERGENCY INFORMATION</span>
+      <h1>Help When It Matters Most.</h1>
+      <p>
+        Quick access to verified national emergency helplines and trusted
+        family support contacts for defence families.
+      </p>
+
+      <div class="emergency-alert">
+        <span class="alert-icon" aria-hidden="true">🚨</span>
+        <div>
+          <strong>Facing an immediate emergency?</strong>
+          <p>Call the appropriate emergency service directly.</p>
+        </div>
+        <a href="tel:112" class="call-primary">Call 112</a>
+      </div>
+    </section>
+
+    <section class="helpline-section">
+      <div class="section-heading">
+        <span class="eyebrow">PRIORITY HELPLINES</span>
+        <h2>Immediate Emergency Numbers</h2>
+        <p>Keep these pan-India emergency contact numbers accessible at all times.</p>
+      </div>
+
+      <div class="helpline-grid">
+
+        <article class="helpline-card national">
+          <div class="helpline-icon" aria-hidden="true">🆘</div>
+          <span class="helpline-tag">PAN-INDIA</span>
+          <h3>National Emergency Number</h3>
+          <div class="helpline-number">112</div>
+          <p>For police, fire and other emergency assistance.</p>
+          <a href="tel:112" class="call-btn">Call 112 →</a>
+        </article>
+
+        <article class="helpline-card">
+          <div class="helpline-icon" aria-hidden="true">🚑</div>
+          <span class="helpline-tag">STATE-DEPENDENT</span>
+          <h3>Ambulance Service</h3>
+          <div class="helpline-number">108</div>
+          <p>Ambulance service availability and coverage may vary by state.</p>
+          <a href="tel:108" class="call-btn">Call 108 →</a>
+        </article>
+
+        <article class="helpline-card">
+          <div class="helpline-icon" aria-hidden="true">🚒</div>
+          <span class="helpline-tag">FIRE EMERGENCY</span>
+          <h3>Fire Service</h3>
+          <div class="helpline-number">101</div>
+          <p>Fire emergency assistance. You can also use 112.</p>
+          <a href="tel:101" class="call-btn">Call 101 →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="backend-contacts">
+      <div class="section-heading">
+        <span class="eyebrow">VERIFIED DIRECTORY</span>
+        <h2>All Emergency Support Helplines</h2>
+        <p>Helplines loaded from the SAATHI verified directory.</p>
+      </div>
+
+      @if (!loading() && !errorMessage() && contactTypes().length > 1) {
+        <div class="category-pills" role="group" aria-label="Filter helplines by type">
+          @for (type of contactTypes(); track type) {
+            <button
+              type="button"
+              class="category-pill"
+              [class.active]="selectedType() === type"
+              (click)="selectedType.set(type)">
+              {{ type }}
+            </button>
+          }
+        </div>
+      }
+
+      @if (loading()) {
+        <div class="state-message" role="status" aria-live="polite">
+          Loading emergency contacts...
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="error-message" role="alert">
+          <p>{{ errorMessage() }}</p>
+          <button type="button" (click)="loadContacts()">Try Again</button>
+        </div>
+      }
+
+      @if (!loading() && !errorMessage() && filteredContacts().length === 0) {
+        <div class="state-message">
+          No emergency contacts match this filter right now.
+        </div>
+      }
+
+      @if (!loading() && !errorMessage() && filteredContacts().length > 0) {
+        <div class="contacts-grid">
+
+          @for (contact of filteredContacts(); track contact.id) {
+            <article class="contact-card">
+              <div class="contact-card-top">
+                <span class="contact-type-tag">{{ contact.contactType || 'Support' }}</span>
+                <span class="contact-hours">{{ contact.availableHours || '24x7' }}</span>
+              </div>
+
+              <h3>{{ contact.contactName }}</h3>
+              <p>{{ contact.description }}</p>
+
+              <strong class="contact-number">
+                {{ contact.contactNumber }}
+              </strong>
+
+              @if (contact.contactNumber) {
+                <a
+                  class="call-btn"
+                  [href]="'tel:' + contact.contactNumber">
+                  Call {{ contact.contactNumber }} →
+                </a>
+              }
+            </article>
+          }
+
+        </div>
+      }
+    </section>
+
+    <section class="family-contacts-section">
+      <div class="section-heading-row">
+        <div>
+          <span class="eyebrow">PERSONAL SAFETY NETWORK</span>
+          <h2>Trusted Family Contacts</h2>
+        </div>
+        @if (authService.isLoggedIn()) {
+          <a routerLink="/family" class="manage-family-link">+ Add / Manage Contacts &amp; Location →</a>
+        } @else {
+          <a routerLink="/login" [queryParams]="{ returnUrl: '/family' }" class="manage-family-link">
+            Sign In to Add Trusted Contacts →
+          </a>
+        }
+      </div>
+
+      @if (!authService.isLoggedIn()) {
+        <div class="state-message">
+          Sign in to save your trusted family contacts and share your live location with them.
+        </div>
+      } @else if (familyContacts().length === 0) {
+        <div class="state-message">
+          No trusted family contacts saved yet.
+          <a routerLink="/family">Add family emergency contacts</a>
+        </div>
+      } @else {
+        <div class="contacts-grid">
+          @for (member of familyContacts(); track member.id) {
+            <article class="contact-card">
+              <span class="contact-type-tag">{{ member.relationship }}</span>
+              <h3>{{ member.fullName }}</h3>
+              @if (member.emergencyDetails) {
+                <p>{{ member.emergencyDetails }}</p>
+              }
+              <strong class="contact-number">{{ member.phoneNumber }}</strong>
+              <div class="family-emergency-actions">
+                <a class="call-btn" [href]="'tel:' + member.phoneNumber">
+                  Call {{ member.fullName }} →
+                </a>
+                @if (member.shareLocationEnabled) {
+                  <a routerLink="/family" class="share-loc-link">
+                    📍 Share Location
+                  </a>
+                  <button
+                    type="button"
+                    class="stop-loc-mini-btn"
+                    (click)="stopFamilyLocation(member)">
+                    Stop Sharing Your Location
+                  </button>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="safety-section">
+      <div class="safety-heading">
+        <span class="eyebrow">STAY PREPARED</span>
+        <h2>What To Do During An Emergency</h2>
+      </div>
+
+      <div class="safety-grid">
+        <div class="safety-item">
+          <span>01</span>
+          <div>
+            <h3>Stay Calm</h3>
+            <p>Take a moment to assess the situation and move to a safe place if possible.</p>
+          </div>
+        </div>
+
+        <div class="safety-item">
+          <span>02</span>
+          <div>
+            <h3>Contact Emergency Services</h3>
+            <p>Call 112 for immediate emergency assistance.</p>
+          </div>
+        </div>
+
+        <div class="safety-item">
+          <span>03</span>
+          <div>
+            <h3>Share Your Location</h3>
+            <p>Clearly communicate your location and the type of help required.</p>
+          </div>
+        </div>
+
+        <div class="safety-item">
+          <span>04</span>
+          <div>
+            <h3>Inform Your Family</h3>
+            <p>Contact a trusted family member when it is safe to do so.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency-note">
+      <strong>Important Disclaimer</strong>
+      <p>
+        SAATHI is a prototype that provides emergency information and
+        contact access. It does not automatically dispatch emergency
+        services or guarantee a response. For immediate danger,
+        contact the official emergency service directly.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="emergency-footer">
+    <h3>SAATHI</h3>
+    <p>Supporting those who stand for our nation.</p>
+    <span>© 2026 SAATHI | Serving Those Who Serve Us</span>
+  </footer>
+
+</div>

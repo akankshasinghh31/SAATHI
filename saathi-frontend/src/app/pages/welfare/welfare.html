@@ -1,0 +1,187 @@
+<div class="welfare-page">
+
+  <header class="page-header">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <h2>SAATHI</h2>
+        <p>Serving Those Who Serve Us</p>
+      </div>
+    </div>
+
+    <button class="back-btn" type="button" (click)="goToDashboard()">
+      {{ authService.isLoggedIn() ? '← Back to Dashboard' : '← Back to Home' }}
+    </button>
+  </header>
+
+  <main class="welfare-content">
+
+    <section class="page-hero">
+      <span>WELFARE HELP</span>
+      <h1>Welfare Schemes</h1>
+      <p>
+        See helpful schemes in easy English, search what you need,
+        and check if your papers are ready.
+      </p>
+    </section>
+
+    <section class="filter-bar" aria-label="Search and filter schemes">
+      <search>
+        <form class="search-form" (submit)="$event.preventDefault()">
+          <label for="schemeSearch" class="sr-only">Search welfare schemes</label>
+          <input
+            id="schemeSearch"
+            type="search"
+            name="schemeSearch"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+            placeholder="Search by topic (e.g. school, hospital, pension, house, documents)..."
+            autocorrect="off"
+            spellcheck="false"
+          >
+        </form>
+      </search>
+
+      <div class="category-pills" role="group" aria-label="Filter by category">
+        @for (category of categories(); track category) {
+          <button
+            type="button"
+            class="category-pill"
+            [class.active]="selectedCategory() === category"
+            (click)="selectedCategory.set(category)">
+            {{ category }}
+          </button>
+        }
+      </div>
+    </section>
+
+    @if (loading()) {
+      <div class="state-message" role="status" aria-live="polite">
+        <p>Loading welfare schemes...</p>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="error-message" role="alert">
+        <span>{{ errorMessage() }}</span>
+        <button type="button" (click)="loadSchemes()">Try Again</button>
+      </div>
+    }
+
+    @if (!loading() && !errorMessage() && filteredSchemes().length === 0) {
+      <div class="state-message">
+        <h3>No schemes found</h3>
+        <p>Try clearing your search box or selecting "All".</p>
+      </div>
+    }
+
+    @if (!loading() && filteredSchemes().length > 0) {
+      <section class="schemes-grid">
+
+        @for (scheme of filteredSchemes(); track scheme.id) {
+          <article class="scheme-card">
+
+            <div class="scheme-card-top">
+              <div class="scheme-icon" aria-hidden="true">🏛️</div>
+              <span class="scheme-category">{{ scheme.category || 'Welfare' }}</span>
+            </div>
+
+            <h2>{{ scheme.schemeName || 'Welfare Scheme' }}</h2>
+
+            <p class="scheme-description">
+              {{ scheme.description || 'Details about this welfare scheme.' }}
+            </p>
+
+            <div class="scheme-detail">
+              <h4>Who Can Apply?</h4>
+              <p>{{ scheme.eligibility || 'Check the official website for rules.' }}</p>
+            </div>
+
+            <div class="scheme-detail">
+              <h4>Documents Needed</h4>
+              <p>{{ scheme.requiredDocuments || 'Check the official website for document details.' }}</p>
+            </div>
+
+            <div class="scheme-detail">
+              <h4>How to Apply</h4>
+              <p>{{ scheme.applicationProcess || 'Visit the official website to apply.' }}</p>
+            </div>
+
+            <div class="scheme-actions">
+              <button
+                type="button"
+                class="readiness-btn"
+                (click)="toggleChecklist(scheme)">
+                {{ activeChecklistSchemeId() === scheme.id ? 'Hide Document Check' : '✓ Check My Documents' }}
+              </button>
+
+              @if (scheme.officialWebsite) {
+                <a
+                  class="official-link"
+                  [href]="scheme.officialWebsite"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  Official Website →
+                </a>
+              }
+            </div>
+
+            @if (activeChecklistSchemeId() === scheme.id) {
+              <div class="readiness-panel">
+                <h4>Document Checklist</h4>
+                <p class="readiness-hint">Tick the papers you already have:</p>
+
+                <div class="doc-checklist">
+                  @for (doc of parseDocuments(scheme.requiredDocuments); track doc) {
+                    <label class="doc-checkbox">
+                      <input
+                        type="checkbox"
+                        [checked]="isDocChecked(scheme.id, doc)"
+                        (change)="toggleDocument(scheme, doc)"
+                      >
+                      <span>{{ doc }}</span>
+                    </label>
+                  }
+                </div>
+
+                @if (readinessResult(); as result) {
+                  <div class="readiness-score-box" role="status" aria-live="polite">
+                    <div class="readiness-score-header">
+                      <strong>Document Readiness</strong>
+                      <span class="score-badge">{{ result.readinessPercentage }}%</span>
+                    </div>
+                    <div class="readiness-bar" aria-hidden="true">
+                      <div
+                        class="readiness-bar-fill"
+                        [style.width.%]="result.readinessPercentage">
+                      </div>
+                    </div>
+                    <p>{{ result.summary }}</p>
+                  </div>
+                }
+              </div>
+            }
+
+          </article>
+        }
+
+      </section>
+    }
+
+    <section class="welfare-note">
+      <strong>Please Note</strong>
+      <p>
+        Scheme rules and dates can change over time. Always check the
+        official government website before filling out your form.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <h3>SAATHI</h3>
+    <p>Supporting those who stand for our nation.</p>
+    <span>© 2026 SAATHI | Serving Those Who Serve Us</span>
+  </footer>
+
+</div>

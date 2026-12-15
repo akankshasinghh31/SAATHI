@@ -1,0 +1,192 @@
+<div class="dashboard-page">
+
+  <header class="dashboard-header">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <h2>SAATHI</h2>
+        <p>Serving Those Who Serve Us</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <span class="user-greeting">
+        Welcome, {{ authService.currentUser()?.fullName || 'User' }}
+      </span>
+
+      @if (authService.isAdmin()) {
+        <a routerLink="/admin" class="admin-nav-btn">Officer Panel</a>
+      }
+
+      <button class="logout-btn" type="button" (click)="logout()">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+
+    <section class="welcome-section">
+      <div class="welcome-text">
+        <span class="welcome-label">SUPPORT PORTAL</span>
+        <h1>Welcome to Our Dashboard</h1>
+        <p>Everything you need for welfare help, education, emergency numbers, and request updates is right here.</p>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Dashboard services">
+
+      <article class="stat-card">
+        <div class="stat-icon" aria-hidden="true">📋</div>
+        <h3>Welfare Schemes</h3>
+        <p>Check helpful schemes and see which papers you need.</p>
+        <a routerLink="/welfare">Explore Schemes →</a>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon" aria-hidden="true">🎓</div>
+        <h3>Education Support</h3>
+        <p>Find scholarships and school or college fee help.</p>
+        <a routerLink="/education">Explore Education →</a>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon" aria-hidden="true">🚨</div>
+        <h3>Emergency Support</h3>
+        <p>Quick 24x7 emergency numbers, trusted family contacts, and location sharing.</p>
+        <a routerLink="/emergency">Get Emergency Help →</a>
+      </article>
+
+      @if (authService.isAdmin()) {
+        <article class="stat-card admin-highlight-card">
+          <div class="stat-icon" aria-hidden="true">🛡️</div>
+          <h3>Support Request Management</h3>
+          <p>Review incoming requests, update status, and add officer guidance.</p>
+          <a routerLink="/admin">Manage Requests →</a>
+        </article>
+      } @else {
+        <article class="stat-card">
+          <div class="stat-icon" aria-hidden="true">📨</div>
+          <h3>Request Tracking</h3>
+          <p>Send a help request and check its status anytime.</p>
+          <a routerLink="/request-tracking">Track Requests →</a>
+        </article>
+      }
+
+    </section>
+
+    <section class="voice-assistant" id="voice-assistant">
+
+      <div class="voice-heading">
+        <span class="voice-label">SAATHI SIMPLE GUIDE</span>
+        <h2>🎙️ Voice &amp; Text Help</h2>
+        <p>Speak or type any question in Hindi or English. We will answer in simple words.</p>
+      </div>
+
+      <div class="quick-prompts" role="group" aria-label="Quick sample questions">
+        @for (item of quickPrompts; track item.label) {
+          <button type="button" class="quick-chip" (click)="askPrompt(item.query)">
+            {{ item.label }}
+          </button>
+        }
+      </div>
+
+      <form class="assistant-bar" (ngSubmit)="submitQuery()">
+        <div class="lang-box">
+          <label for="voiceLanguage" class="sr-only">Language</label>
+          <select id="voiceLanguage" name="voiceLanguage" [(ngModel)]="voiceLanguage">
+            <option value="hi-IN">Hindi (हिन्दी)</option>
+            <option value="en-IN">English</option>
+          </select>
+        </div>
+
+        <label for="typedQuery" class="sr-only">Type your question</label>
+        <input
+          id="typedQuery"
+          type="text"
+          name="typedQuery"
+          [(ngModel)]="typedQuery"
+          placeholder="Ask anything (e.g. school fee help, hospital, pension)..."
+        >
+
+        <div class="assistant-bar-actions">
+          <button type="submit" class="ask-submit-btn" [disabled]="askingAssistant()">
+            {{ askingAssistant() ? 'Checking...' : 'Get Answer →' }}
+          </button>
+
+          <button
+            type="button"
+            class="voice-btn"
+            (click)="startListening()"
+            [disabled]="isListening()">
+            🎤 {{ isListening() ? 'Listening...' : 'Speak' }}
+          </button>
+
+          @if (isListening()) {
+            <button
+              type="button"
+              class="voice-stop-btn"
+              (click)="stopListening()">
+              Stop
+            </button>
+          }
+        </div>
+      </form>
+
+      @if (voiceText()) {
+        <div class="voice-result user-question-box">
+          <span class="result-tag">YOU ASKED</span>
+          <p>{{ voiceText() }}</p>
+        </div>
+      }
+
+      @if (voiceReply()) {
+        <div class="voice-result assistant-reply" role="status" aria-live="polite">
+          <div class="reply-top-row">
+            <span class="result-tag">SAATHI ANSWER</span>
+            <div class="assistant-actions">
+              <button type="button" class="listen-btn" (click)="speakReply()">
+                🔊 Listen
+              </button>
+              <a [routerLink]="suggestedRoute()" class="assistant-route-link">
+                Open Page →
+              </a>
+            </div>
+          </div>
+
+          <p class="reply-main-text">{{ voiceReply() }}</p>
+
+          @if (matchedSchemes().length > 0) {
+            <div class="matched-schemes-list">
+              @for (scheme of matchedSchemes(); track scheme.id) {
+                <article class="matched-scheme-mini">
+                  <span class="mini-cat">{{ scheme.category }}</span>
+                  <strong>{{ scheme.schemeName }}</strong>
+                  <p>{{ scheme.description }}</p>
+                  <small><strong>Who can apply:</strong> {{ scheme.eligibility }}</small>
+                </article>
+              }
+            </div>
+          }
+
+          @if (voiceDisclaimer()) {
+            <small class="assistant-disclaimer">{{ voiceDisclaimer() }}</small>
+          }
+        </div>
+      }
+
+      @if (voiceError()) {
+        <p class="voice-error" role="alert">{{ voiceError() }}</p>
+      }
+
+    </section>
+
+  </main>
+
+  <footer class="support-banner">
+    <h2>We're Always By Your Side</h2>
+    <p>Supporting the families of those who serve our nation.</p>
+    <span>© 2026 SAATHI | Serving Those Who Serve Us</span>
+  </footer>
+
+</div>

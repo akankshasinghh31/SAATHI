@@ -1,0 +1,240 @@
+<div class="family-page">
+
+  <header class="page-header">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <h2>SAATHI</h2>
+        <p>Serving Those Who Serve Us</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a routerLink="/emergency" class="back-btn">
+        ← Emergency Support
+      </a>
+      <button class="back-btn" type="button" (click)="goToDashboard()">
+        Dashboard
+      </button>
+    </div>
+  </header>
+
+  <main class="family-content">
+
+    <section class="page-hero">
+      <span>TRUSTED SAFETY NETWORK</span>
+      <h1>Family &amp; Emergency Contacts</h1>
+      <p>
+        Add your trusted family members and share your live location with them
+        whenever you need help or want to check in.
+      </p>
+    </section>
+
+    <section class="form-card">
+      <h2>Add Trusted Contact</h2>
+
+      @if (successMessage()) {
+        <div class="success-banner" role="status" aria-live="polite">{{ successMessage() }}</div>
+      }
+
+      @if (errorMessage()) {
+        <div class="error-banner" role="alert">{{ errorMessage() }}</div>
+      }
+
+      <form class="family-form" (ngSubmit)="addMember()">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="memberName">Full Name</label>
+            <input
+              id="memberName"
+              type="text"
+              name="memberName"
+              [(ngModel)]="fullName"
+              placeholder="e.g. Sunita Devi"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="relationship">Relationship</label>
+            <select id="relationship" name="relationship" [(ngModel)]="relationship">
+              @for (rel of relationships; track rel) {
+                <option [value]="rel">{{ rel }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="memberPhone">Phone Number (10 Digits)</label>
+            <input
+              id="memberPhone"
+              type="tel"
+              inputmode="numeric"
+              maxlength="10"
+              pattern="[0-9]{10}"
+              name="memberPhone"
+              [ngModel]="phoneNumber"
+              (ngModelChange)="onPhoneInput($event)"
+              placeholder="Enter 10-digit mobile number"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="emergencyDetails">Helpful Notes (Optional)</label>
+          <input
+            id="emergencyDetails"
+            type="text"
+            name="emergencyDetails"
+            [(ngModel)]="emergencyDetails"
+            placeholder="e.g. Lives nearby, blood group O+">
+        </div>
+
+        <div class="location-option-box">
+          <label class="location-checkbox">
+            <input
+              type="checkbox"
+              name="shareLocationEnabled"
+              [(ngModel)]="shareLocationEnabled"
+            >
+            <span>Allow sharing my live location with this contact</span>
+          </label>
+
+          @if (shareLocationEnabled) {
+            <div class="location-capture-row">
+              <button
+                type="button"
+                class="detect-loc-btn"
+                (click)="detectLocationForForm()"
+                [disabled]="locatingForm()">
+                {{ locatingForm() ? 'Getting Location...' : '📍 Attach My Current Location' }}
+              </button>
+
+              <button
+                type="button"
+                class="stop-form-loc-btn"
+                (click)="stopFormLocation()">
+                Stop Sharing Your Location
+              </button>
+
+              @if (lastSharedLocation) {
+                <a [href]="lastSharedLocation" target="_blank" rel="noopener noreferrer" class="map-preview-link">
+                  Location Ready — Preview Map ↗
+                </a>
+              }
+            </div>
+          }
+        </div>
+
+        <button type="submit" class="primary-action-btn" [disabled]="submitting()">
+          {{ submitting() ? 'Saving...' : 'Save Contact →' }}
+        </button>
+      </form>
+    </section>
+
+    <section class="members-section">
+      <h2>Saved Family Contacts</h2>
+
+      @if (loading()) {
+        <div class="state-card" role="status">Loading contacts...</div>
+      } @else if (members().length === 0) {
+        <div class="state-card">
+          <p>No trusted contacts added yet. Use the form above to add someone.</p>
+        </div>
+      } @else {
+        <div class="members-grid">
+          @for (member of members(); track member.id || $index) {
+            <article class="member-card">
+              <div class="member-top">
+                <span class="rel-badge">{{ member.relationship }}</span>
+                <button
+                  type="button"
+                  class="loc-status-pill"
+                  [class.enabled]="member.shareLocationEnabled"
+                  (click)="toggleLocationSharing(member)">
+                  {{ member.shareLocationEnabled ? '📍 Location ON' : 'Location OFF' }}
+                </button>
+              </div>
+
+              <h3>{{ member.fullName }}</h3>
+              <span class="saved-date">Added {{ member.createdAt | date:'mediumDate' }}</span>
+
+              @if (member.emergencyDetails) {
+                <p class="member-notes">{{ member.emergencyDetails }}</p>
+              }
+
+              <strong class="member-phone">{{ member.phoneNumber }}</strong>
+
+              @if (member.shareLocationEnabled) {
+                <div class="share-location-panel">
+                  <button
+                    type="button"
+                    class="share-loc-btn"
+                    (click)="shareLocationWithMember(member)"
+                    [disabled]="sharingMemberId() === member.id">
+                    {{ sharingMemberId() === member.id ? 'Getting Location...' : '📍 Share My Live Location' }}
+                  </button>
+
+                  <button
+                    type="button"
+                    class="stop-loc-btn"
+                    (click)="stopLocationSharing(member)">
+                    Stop Sharing Your Location
+                  </button>
+
+                  @if (member.lastSharedLocation) {
+                    <div class="share-links-row">
+                      <a
+                        class="share-chip whatsapp"
+                        [href]="getWhatsAppUrl(member)"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        WhatsApp ↗
+                      </a>
+                      <a class="share-chip sms" [href]="getSmsUrl(member)">
+                        SMS
+                      </a>
+                      <a
+                        class="share-chip map"
+                        [href]="member.lastSharedLocation"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        View Map
+                      </a>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div class="share-location-off-panel">
+                  <span>Location sharing is stopped.</span>
+                  <button
+                    type="button"
+                    class="resume-loc-btn"
+                    (click)="toggleLocationSharing(member)">
+                    Turn On Location Sharing
+                  </button>
+                </div>
+              }
+
+              <div class="member-actions">
+                <a class="call-link" [href]="'tel:' + member.phoneNumber">Call Now →</a>
+                @if (member.id) {
+                  <button type="button" class="remove-btn" (click)="removeMember(member.id)">
+                    Remove
+                  </button>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <h3>SAATHI</h3>
+    <p>Supporting those who stand for our nation.</p>
+    <span>© 2026 SAATHI | Serving Those Who Serve Us</span>
+  </footer>
+
+</div>

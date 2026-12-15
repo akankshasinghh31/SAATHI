@@ -1,0 +1,30 @@
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# .NET Backend
+saathi-backend/bin/
+saathi-backend/obj/
+saathi-backend/.aspnet/
+saathi-backend/Library/
+saathi-backend.Tests/bin/
+saathi-backend.Tests/obj/
+Library/
+.aspnet/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+
+# Angular Frontend
+saathi-frontend/node_modules/
+saathi-frontend/dist/
+saathi-frontend/.angular/
+saathi-frontend/coverage/
+
+# Environment / Secrets
+.env
+*.local
+appsettings.Production.json

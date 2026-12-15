@@ -1,0 +1,529 @@
+
+/* ===== SAATHI EMERGENCY PAGE ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+.emergency-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #17243a;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Header */
+
+.page-header {
+  min-height: 85px;
+  padding: 16px 7%;
+  background: #101f38;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-logo {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #d6b36a;
+  color: #101f38;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: 2px;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: #c7d0df;
+  font-size: 12px;
+}
+
+.back-btn {
+  padding: 11px 17px;
+  border: 1px solid #d6b36a;
+  border-radius: 8px;
+  background: transparent;
+  color: #f0d69c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.back-btn:hover {
+  background: #d6b36a;
+  color: #101f38;
+}
+
+/* Main */
+
+.emergency-content {
+  width: min(1120px, 88%);
+  margin: auto;
+  padding: 55px 0 65px;
+}
+
+.eyebrow {
+  color: #b28a42;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+/* Hero */
+
+.emergency-hero {
+  padding: 45px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #142b4b, #234b70);
+  color: white;
+  box-shadow: 0 15px 35px rgba(20, 43, 75, 0.13);
+}
+
+.emergency-hero h1 {
+  margin: 15px 0;
+  font-size: clamp(30px, 4vw, 43px);
+}
+
+.emergency-hero > p {
+  max-width: 650px;
+  color: #d6e0ec;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.emergency-alert {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  padding: 19px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+}
+
+.alert-icon {
+  font-size: 30px;
+}
+
+.emergency-alert strong {
+  color: #f3d99e;
+  font-size: 14px;
+}
+
+.emergency-alert p {
+  margin: 5px 0 0;
+  color: #d6e0ec;
+  font-size: 12px;
+}
+
+.call-primary {
+  margin-left: auto;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #d6b36a;
+  color: #101f38;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.call-primary:hover {
+  background: #f0d69c;
+}
+
+/* Section headings */
+
+.section-heading {
+  margin: 45px 0 23px;
+}
+
+.section-heading h2 {
+  margin: 9px 0;
+  color: #172d4b;
+  font-size: 26px;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #758196;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Helplines */
+
+.helpline-grid,
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.helpline-card,
+.contact-card {
+  padding: 25px;
+  border: 1px solid #e8edf3;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 7px 24px rgba(24,42,68,0.05);
+  transition: 0.25s;
+}
+
+.helpline-card:hover,
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(24,42,68,0.1);
+}
+
+.helpline-card.national {
+  border-top: 4px solid #c89b4d;
+}
+
+.helpline-icon,
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #f8f1e2;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.helpline-tag {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #edf3f9;
+  color: #355879;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.helpline-card h3,
+.contact-card h3 {
+  margin: 15px 0 8px;
+  color: #172d4b;
+  font-size: 17px;
+}
+
+.helpline-number {
+  margin: 12px 0;
+  color: #b28a42;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.helpline-card p,
+.contact-card p {
+  min-height: 45px;
+  color: #68768a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.call-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background: #173c65;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.call-btn:hover {
+  background: #b28a42;
+  color: #101f38;
+}
+
+/* Backend Contacts */
+
+.backend-contacts {
+  margin-top: 48px;
+}
+
+.contact-number {
+  display: block;
+  margin-top: 12px;
+  color: #b28a42;
+  font-size: 19px;
+}
+
+.state-message,
+.error-message {
+  margin-top: 22px;
+  padding: 22px;
+  border-radius: 12px;
+  background: white;
+  color: #68768a;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.error-message {
+  color: #a83232;
+  border: 1px solid #f1caca;
+}
+
+.error-message button,
+.state-message button {
+  display: block;
+  margin: 12px auto 0;
+  padding: 10px 17px;
+  border: none;
+  border-radius: 7px;
+  background: #173c65;
+  color: white;
+  cursor: pointer;
+}
+
+/* Safety Steps */
+
+.safety-section {
+  margin-top: 50px;
+}
+
+.safety-heading {
+  margin-bottom: 23px;
+}
+
+.safety-heading h2 {
+  margin-top: 9px;
+  color: #172d4b;
+  font-size: 26px;
+}
+
+.safety-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.safety-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  background: white;
+}
+
+.safety-item > span {
+  color: #b28a42;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.safety-item h3 {
+  margin: 0 0 7px;
+  color: #172d4b;
+  font-size: 15px;
+}
+
+.safety-item p {
+  margin: 0;
+  color: #758196;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Disclaimer */
+
+.emergency-note {
+  margin-top: 40px;
+  padding: 23px 25px;
+  border-left: 4px solid #d0aa60;
+  border-radius: 10px;
+  background: #fffaf0;
+}
+
+.emergency-note strong {
+  color: #76551d;
+  font-size: 14px;
+}
+
+.emergency-note p {
+  margin: 8px 0 0;
+  color: #776d5c;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Footer */
+
+.emergency-footer {
+  padding: 28px 20px;
+  background: #101f38;
+  color: white;
+  text-align: center;
+}
+
+.emergency-footer h3 {
+  margin: 0 0 7px;
+  color: #e1c17e;
+  letter-spacing: 3px;
+}
+
+.emergency-footer p {
+  margin: 0 0 12px;
+  color: #d0d9e5;
+  font-size: 13px;
+}
+
+.emergency-footer span {
+  color: #aebbd0;
+  font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .page-header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+  }
+
+  .emergency-content {
+    width: 90%;
+    padding: 35px 0;
+  }
+
+  .emergency-hero {
+    padding: 30px 23px;
+  }
+
+  .safety-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .call-primary {
+    margin-left: 0;
+  }
+}
+
+/* ===== SAATHI EMERGENCY FILTERS & FAMILY CONTACTS ===== */
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 22px;
+}
+
+.category-pill {
+  padding: 8px 15px;
+  border: 1px solid #d4dde9;
+  border-radius: 999px;
+  background: white;
+  color: #283c59;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.category-pill.active {
+  background: #142b4b;
+  color: white;
+  border-color: #142b4b;
+}
+
+.contact-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.contact-type-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f5ebd5;
+  color: #7d5c1e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.contact-hours {
+  font-size: 11px;
+  color: #5c6f89;
+  font-weight: 600;
+}
+
+.family-contacts-section {
+  margin-top: 48px;
+}
+
+.section-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.manage-family-link {
+  color: #142b4b;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid #c9a45b;
+  padding-bottom: 2px;
+}
+
+.family-emergency-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.share-loc-link {
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #e7f6ed;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.stop-loc-mini-btn {
+  padding: 8px 10px;
+  border: 1px solid #e1b8b8;
+  border-radius: 7px;
+  background: #fff5f5;
+  color: #9b2226;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}

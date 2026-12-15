@@ -1,0 +1,178 @@
+<div class="page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h2>SAATHI</h2>
+        <span>Serving Those Who Serve Us</span>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#about" (click)="$event.preventDefault(); goToAbout()">About Us</a>
+      </div>
+
+      <button class="login-btn" type="button" (click)="goToLogin()">
+        Login / Register
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="tag">A DIGITAL COMPANION FOR ARMY FAMILIES</span>
+
+      <h1>
+        Standing Strong<br>
+        <span>Behind Every Soldier.</span>
+      </h1>
+
+      <p>
+        One trusted platform for welfare assistance, family support
+        and emergency guidance. Because those who protect us deserve
+        support at every step.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-btn" type="button" (click)="goToServices()">
+          Explore Services →
+        </button>
+
+        <button class="secondary-btn" type="button" (click)="goToEmergency()">
+          Emergency Help
+        </button>
+      </div>
+
+      <div class="trust-text">
+        <span>✓</span> Support • Guidance • Care • Togetherness
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-card">
+        <div class="hero-photo-frame">
+          <img
+            src="/soldier-family.jpg"
+            alt="A smiling Indian soldier standing happily with his wife and young child"
+            class="hero-family-photo"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="visual-caption">
+          <h3>Always By Your Side</h3>
+          <p>For every soldier and every family.</p>
+          <div class="visual-footer">
+            <span>SAATHI</span>
+            <span>One Family. One Support System.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="services" id="services">
+    <div class="section-heading">
+      <span>WHAT WE OFFER</span>
+      <h2>Support That Truly Matters</h2>
+      <p>Everything your family needs, connected in one place.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card">
+        <div class="service-icon" aria-hidden="true">🤝</div>
+        <h3>
+          <a routerLink="/welfare" class="card-link">Welfare Schemes</a>
+        </h3>
+        <p>Explore welfare benefits, eligibility details and document readiness checks.</p>
+        <span class="card-cta" aria-hidden="true">Explore Schemes →</span>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon" aria-hidden="true">🎓</div>
+        <h3>
+          <a routerLink="/education" class="card-link">Education Support</a>
+        </h3>
+        <p>Discover PMSS scholarships and educational assistance for family members.</p>
+        <span class="card-cta" aria-hidden="true">Explore Education →</span>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon" aria-hidden="true">🚨</div>
+        <h3>
+          <a routerLink="/emergency" class="card-link">Emergency Connect</a>
+        </h3>
+        <p>Quick access to verified emergency contacts and 24x7 national helplines.</p>
+        <span class="card-cta" aria-hidden="true">Get Help →</span>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon" aria-hidden="true">📋</div>
+        <h3>
+          <a routerLink="/request-tracking" class="card-link">Request Tracking</a>
+        </h3>
+        <p>Submit support requests and follow live officer updates in one place.</p>
+        <span class="card-cta" aria-hidden="true">Track Requests →</span>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section class="about-section" id="about">
+    <div class="about-content">
+      <span>GET TO KNOW US</span>
+      <h2>About SAATHI</h2>
+
+      <p>
+        SAATHI is a digital companion built to make welfare guidance,
+        documentation readiness and family assistance simpler and
+        stress-free for army personnel and their families.
+      </p>
+
+      <p>
+        Instead of searching across scattered portals, families get clear,
+        verified guidance in simple language whenever they need it.
+      </p>
+
+      <div class="about-highlights">
+        <div>
+          <strong>01</strong>
+          <span>Verified Portals</span>
+          <small>Direct official government links with zero guesswork</small>
+        </div>
+
+        <div>
+          <strong>02</strong>
+          <span>Bilingual Ease</span>
+          <small>Simple Hindi &amp; English voice and text assistance</small>
+        </div>
+
+        <div>
+          <strong>03</strong>
+          <span>Privacy &amp; Care</span>
+          <small>Protected family profiles and trusted emergency contacts</small>
+        </div>
+
+        <div>
+          <strong>04</strong>
+          <span>Always Guided</span>
+          <small>Document readiness checks and live request tracking</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <h3>SAATHI</h3>
+    <p>Standing with our soldiers. Supporting their families.</p>
+    <span>© 2026 SAATHI | Serving Those Who Serve Us</span>
+  </footer>
+
+</div>

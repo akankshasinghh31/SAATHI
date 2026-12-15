@@ -1,0 +1,146 @@
+<div class="admin-page">
+
+  <header class="page-header">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <h2>SAATHI OFFICER</h2>
+        <p>Welfare Request Review Console</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="back-btn" type="button" (click)="goToDashboard()">
+        Dashboard
+      </button>
+      <button class="logout-btn" type="button" (click)="logout()">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="admin-content">
+
+    <section class="page-hero">
+      <span>WELFARE OFFICER PORTAL</span>
+      <h1>Support Request Management</h1>
+      <p>Review incoming family support requests, assign progress status, and add official guidance notes.</p>
+    </section>
+
+    <section class="summary-grid" aria-label="Request summary metrics">
+      <div class="summary-card">
+        <span>Total Requests</span>
+        <strong>{{ stats().total }}</strong>
+      </div>
+      <div class="summary-card pending">
+        <span>Pending</span>
+        <strong>{{ stats().pending }}</strong>
+      </div>
+      <div class="summary-card progress">
+        <span>In Progress</span>
+        <strong>{{ stats().inProgress }}</strong>
+      </div>
+      <div class="summary-card resolved">
+        <span>Resolved</span>
+        <strong>{{ stats().resolved }}</strong>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="filter-tabs" role="group" aria-label="Filter requests by status">
+        @for (tab of filterTabs; track tab) {
+          <button
+            type="button"
+            class="tab-btn"
+            [class.active]="statusFilter() === tab"
+            (click)="statusFilter.set(tab)">
+            {{ tab }}
+          </button>
+        }
+      </div>
+
+      <search>
+        <input
+          type="search"
+          [ngModel]="searchText()"
+          (ngModelChange)="searchText.set($event)"
+          placeholder="Search requests..."
+          aria-label="Search requests"
+        >
+      </search>
+    </section>
+
+    @if (message()) {
+      <div class="success-banner" role="status" aria-live="polite">{{ message() }}</div>
+    }
+
+    @if (errorMessage()) {
+      <div class="error-banner" role="alert">{{ errorMessage() }}</div>
+    }
+
+    @if (loading()) {
+      <div class="state-card">Loading all support requests...</div>
+    } @else if (filteredRequests().length === 0) {
+      <div class="state-card">No requests match this filter.</div>
+    } @else {
+      <div class="admin-list">
+        @for (req of filteredRequests(); track req.id || $index) {
+          <article class="admin-card">
+            <div class="admin-card-top">
+              <div>
+                <span class="req-id">REQUEST #SA360-{{ req.id }} • User #{{ req.userId }}</span>
+                <h3>{{ req.requestTitle }}</h3>
+              </div>
+              <span class="status-badge" [ngClass]="getStatusClass(req.status)">
+                {{ req.status || 'Pending' }}
+              </span>
+            </div>
+
+            <p class="req-desc">{{ req.description }}</p>
+
+            <div class="req-meta">
+              <span><strong>Category:</strong> {{ req.requestCategory }}</span>
+              <span><strong>Priority:</strong> {{ req.priority }}</span>
+              <span><strong>Submitted:</strong> {{ req.createdAt | date:'mediumDate' }}</span>
+            </div>
+
+            @if (req.id) {
+              <div class="officer-controls">
+                <div class="control-group">
+                  <label [for]="'status-' + req.id">Update Status</label>
+                  <select [id]="'status-' + req.id" [(ngModel)]="statusDrafts[req.id]">
+                    @for (st of statuses; track st) {
+                      <option [value]="st">{{ st }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="control-group notes-group">
+                  <label [for]="'notes-' + req.id">Officer Guidance / Notes</label>
+                  <input
+                    [id]="'notes-' + req.id"
+                    type="text"
+                    [(ngModel)]="notesDrafts[req.id]"
+                    placeholder="Add status comment for the family..."
+                  >
+                </div>
+
+                <button type="button" class="save-btn" (click)="saveUpdate(req)">
+                  Save Update
+                </button>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    }
+
+  </main>
+
+  <footer class="page-footer">
+    <h3>SAATHI</h3>
+    <p>Supporting those who stand for our nation.</p>
+    <span>© 2026 SAATHI | Welfare Officer Console</span>
+  </footer>
+
+</div>
