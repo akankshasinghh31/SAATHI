@@ -31,7 +31,7 @@ SAATHI is a full-stack web platform built on the **.NET Full Stack** (ASP.NET Co
 ## Tech Stack
 
 - **Frontend:** Angular 22 (Standalone Components, Signals, `HttpClient`, `Router`), TypeScript, HTML5, CSS3
-- **Backend:** C# / ASP.NET Core Web API (`.NET 10`), Entity Framework Core `10.0.16`, SQLite (`saathi360.db`)
+- **Backend:** C# / ASP.NET Core Web API (`.NET 10`), Entity Framework Core `10.0.16`, SQLite (`saathi.db`)
 - **Security:** PBKDF2-SHA256 password hashing, HMAC-SHA256 JWT, Angular route guards (`authGuard`, `adminGuard`), CORS restriction
 - **Testing:** `xUnit` (`saathi-backend.Tests`) + `Vitest` (`ng test`)
 
@@ -48,7 +48,7 @@ flowchart LR
     AUTH --> EF["EF Core AppDbContext"]
     GUIDE --> EF
     CRUD --> EF
-    EF --> DB[("SQLite (saathi360.db)")]
+    EF --> DB[("SQLite (saathi.db)")]
 ```
 
 ## Database Schema (ER Diagram)

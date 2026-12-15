@@ -99,7 +99,7 @@ export class Admin implements OnInit {
         this.requests.update((items) =>
           items.map((item) => (item.id === updated.id ? updated : item))
         );
-        this.message.set(`Request #SA360-${req.id} updated to "${updated.status}".`);
+        this.message.set(`Request #SAATHI-${req.id} updated to "${updated.status}".`);
       },
       error: (err) => {
         this.errorMessage.set(err?.error?.message || 'Unable to update request status.');
