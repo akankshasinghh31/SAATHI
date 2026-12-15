@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from '../config/api.config';
 
 export interface EmergencyContactModel {
   id: number;
@@ -15,7 +16,7 @@ export interface EmergencyContactModel {
   providedIn: 'root'
 })
 export class EmergencyContact {
-  private readonly apiUrl = 'http://localhost:5013/api/EmergencyContacts';
+  private readonly apiUrl = `${API_BASE_URL}/EmergencyContacts`;
 
   constructor(private http: HttpClient) {}
 

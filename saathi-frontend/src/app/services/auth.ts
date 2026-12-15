@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { API_BASE_URL } from '../config/api.config';
 
 export interface SaathiUser {
   id: number;
@@ -19,7 +20,7 @@ export interface AuthResponse {
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly apiUrl = 'http://localhost:5013/api/Auth';
+  private readonly apiUrl = `${API_BASE_URL}/Auth`;
   private readonly tokenKey = 'saathiToken';
   private readonly userKey = 'saathiCurrentUser';
 

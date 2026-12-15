@@ -1,0 +1,11 @@
+.git
+.DS_Store
+saathi-backend/bin
+saathi-backend/obj
+saathi-backend/*.db
+saathi-backend/*.db-*
+saathi-backend/.aspnet
+saathi-backend.Tests
+saathi-frontend/node_modules
+saathi-frontend/dist
+saathi-frontend/.angular

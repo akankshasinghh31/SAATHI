@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from '../config/api.config';
 
 export interface SupportRequestModel {
   id?: number;
@@ -19,7 +20,7 @@ export interface SupportRequestModel {
   providedIn: 'root'
 })
 export class SupportRequest {
-  private readonly apiUrl = 'http://localhost:5013/api/SupportRequests';
+  private readonly apiUrl = `${API_BASE_URL}/SupportRequests`;
 
   constructor(private http: HttpClient) {}
 

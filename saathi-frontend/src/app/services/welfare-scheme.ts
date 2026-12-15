@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from '../config/api.config';
 
 export interface WelfareSchemeModel {
   id: number;
@@ -47,8 +48,8 @@ export interface ReadinessCheckResponse {
   providedIn: 'root'
 })
 export class WelfareScheme {
-  private readonly apiUrl = 'http://localhost:5013/api/WelfareSchemes';
-  private readonly guideUrl = 'http://localhost:5013/api/BenefitGuide';
+  private readonly apiUrl = `${API_BASE_URL}/WelfareSchemes`;
+  private readonly guideUrl = `${API_BASE_URL}/BenefitGuide`;
 
   constructor(private http: HttpClient) {}
 

@@ -40,6 +40,16 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("AllowAngular");
+
+bool hasSpaBundle = !string.IsNullOrEmpty(app.Environment.WebRootPath) &&
+    File.Exists(Path.Combine(app.Environment.WebRootPath, "index.html"));
+
+if (hasSpaBundle)
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+}
+
 app.MapControllers();
 
 // Migrate and seed initial data cleanly on startup
@@ -66,5 +76,10 @@ app.MapGet("/api/health", async (AppDbContext db) =>
         timestampUtc = DateTime.UtcNow
     });
 });
+
+if (hasSpaBundle)
+{
+    app.MapFallbackToFile("index.html");
+}
 
 app.Run();
